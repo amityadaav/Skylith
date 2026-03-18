@@ -1,0 +1,209 @@
+.newsletter {
+  padding: 100px 60px;
+  border-top: 1px solid var(--glass-border);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 80px;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 30% 50%, rgba(200, 169, 110, 0.05) 0%, transparent 65%);
+}
+
+.newsletter__glow {
+  position: absolute;
+  left: -10%;
+  top: -40%;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(200, 169, 110, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.newsletter__content {
+  max-width: 560px;
+}
+
+.newsletter__desc {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  line-height: 1.85;
+  margin: 18px 0 36px;
+  max-width: 440px;
+}
+
+/* Form */
+.newsletter__form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.newsletter__input-wrap {
+  display: flex;
+  border: 1px solid var(--glass-border);
+  overflow: hidden;
+  transition: border-color var(--transition-fast);
+}
+
+.newsletter__input-wrap:focus-within {
+  border-color: rgba(200, 169, 110, 0.5);
+}
+
+.newsletter__input-wrap--error {
+  border-color: var(--danger) !important;
+}
+
+.newsletter__input {
+  flex: 1;
+  padding: 15px 22px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--lith);
+  font-size: 0.86rem;
+}
+
+.newsletter__input::placeholder {
+  color: var(--text-dim);
+}
+
+.newsletter__input:disabled {
+  opacity: 0.5;
+}
+
+.newsletter__btn {
+  padding: 15px 28px;
+  background: var(--gold);
+  color: var(--sky);
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  min-width: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition-fast);
+}
+
+.newsletter__btn:hover:not(:disabled) {
+  background: var(--gold-light);
+}
+
+.newsletter__btn--loading {
+  opacity: 0.8;
+}
+
+.newsletter__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(10, 15, 30, 0.3);
+  border-top-color: var(--sky);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.newsletter__error-msg {
+  font-size: 0.72rem;
+  color: var(--danger);
+  letter-spacing: 0.08em;
+}
+
+/* Success */
+.newsletter__success {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 22px;
+  border: 1px solid rgba(46, 204, 113, 0.3);
+  background: rgba(46, 204, 113, 0.06);
+  color: #2ecc71;
+  font-size: 0.84rem;
+  letter-spacing: 0.06em;
+  animation: fadeUp 0.5s ease;
+}
+
+/* Privacy */
+.newsletter__privacy {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  margin-top: 14px;
+  letter-spacing: 0.06em;
+}
+
+.newsletter__privacy a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Decorative right side */
+.newsletter__deco {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.newsletter__deco-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+}
+
+.newsletter__deco-ring--1 {
+  width: 100%;
+  height: 100%;
+  animation: rotateSlow 20s linear infinite;
+  border-style: dashed;
+}
+
+.newsletter__deco-ring--2 {
+  width: 72%;
+  height: 72%;
+  animation: rotateSlow 14s linear infinite reverse;
+}
+
+.newsletter__deco-ring--3 {
+  width: 44%;
+  height: 44%;
+  border-color: rgba(200, 169, 110, 0.3);
+}
+
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.newsletter__deco-text {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  opacity: 0.5;
+  position: relative;
+  z-index: 1;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .newsletter { grid-template-columns: 1fr; gap: 40px; }
+  .newsletter__deco { display: none; }
+}
+
+@media (max-width: 768px) {
+  .newsletter { padding: 60px 24px; }
+  .newsletter__input-wrap { flex-direction: column; }
+  .newsletter__btn { width: 100%; padding: 14px; }
+}

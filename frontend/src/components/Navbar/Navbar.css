@@ -1,0 +1,204 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 60px;
+  background: rgba(10, 15, 30, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: all 0.4s ease;
+  animation: fadeDown 0.8s ease both;
+}
+
+.navbar--scrolled {
+  padding: 16px 60px;
+  background: rgba(10, 15, 30, 0.92);
+  border-bottom-color: var(--glass-border);
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Logo */
+.navbar__logo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.18em;
+  color: var(--white);
+  text-decoration: none;
+  transition: opacity 0.3s;
+  position: relative;
+  z-index: 10;
+}
+
+.navbar__logo span {
+  color: var(--gold);
+}
+
+.navbar__logo:hover {
+  opacity: 0.85;
+}
+
+/* Nav Links */
+.navbar__links {
+  display: flex;
+  gap: 38px;
+  list-style: none;
+}
+
+.navbar__link {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+  position: relative;
+}
+
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.navbar__link:hover {
+  color: var(--lith);
+}
+
+.navbar__link:hover::after,
+.navbar__link.active::after {
+  width: 100%;
+}
+
+.navbar__link--sale {
+  color: var(--gold);
+}
+
+.navbar__link--sale:hover {
+  color: var(--gold-light);
+}
+
+/* Actions */
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar__icon-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dim);
+  transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
+}
+
+.navbar__icon-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--glass);
+}
+
+.navbar__badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--danger);
+  color: white;
+  font-size: 0.6rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+}
+
+.navbar__badge--gold {
+  background: var(--gold);
+  color: var(--sky);
+}
+
+/* Hamburger */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  background: transparent;
+  align-items: center;
+  justify-content: center;
+  padding: 0 9px;
+}
+
+.navbar__hamburger span {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--text-dim);
+  transition: transform 0.3s ease, opacity 0.3s;
+}
+
+.navbar__hamburger--open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.navbar__hamburger--open span:nth-child(2) { opacity: 0; }
+.navbar__hamburger--open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .navbar { padding: 20px 30px; }
+  .navbar--scrolled { padding: 14px 30px; }
+  .navbar__links { gap: 24px; }
+}
+
+@media (max-width: 768px) {
+  .navbar__hamburger { display: flex; }
+
+  .navbar__links {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 15, 30, 0.98);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 5;
+  }
+
+  .navbar__links--open {
+    transform: translateX(0);
+  }
+
+  .navbar__link {
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+  }
+}

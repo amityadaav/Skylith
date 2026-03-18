@@ -1,0 +1,148 @@
+.promo {
+  margin: 0 60px 100px;
+  background: linear-gradient(
+    120deg,
+    rgba(200, 169, 110, 0.07) 0%,
+    rgba(107, 127, 163, 0.05) 100%
+  );
+  border: 1px solid var(--glass-border);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 60px;
+  padding: 64px 80px;
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 28px) 0,
+    100% 28px,
+    100% 100%,
+    28px 100%,
+    0 calc(100% - 28px)
+  );
+}
+
+.promo__glow {
+  position: absolute;
+  top: -60%;
+  right: -8%;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(200, 169, 110, 0.08) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* Left */
+.promo__eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.promo__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4vw, 4rem);
+  color: var(--white);
+  letter-spacing: 0.06em;
+  line-height: 0.95;
+}
+
+.promo__title span {
+  color: var(--gold);
+}
+
+.promo__desc {
+  font-size: 0.88rem;
+  color: var(--text-dim);
+  margin-top: 18px;
+  max-width: 420px;
+  line-height: 1.78;
+}
+
+.promo__cta {
+  margin-top: 36px;
+  display: inline-flex;
+}
+
+/* Right — Countdown */
+.promo__right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.promo__countdown {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.promo__count-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 72px;
+}
+
+.promo__count-num {
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  letter-spacing: 0.06em;
+  color: var(--white);
+  line-height: 1;
+  display: block;
+  transition: color 0.3s;
+}
+
+.promo__count-block:last-child .promo__count-num {
+  color: var(--gold);
+}
+
+.promo__count-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-top: 6px;
+}
+
+.promo__count-sep {
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 16px;
+  opacity: 0.6;
+}
+
+.promo__sub-note {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .promo {
+    grid-template-columns: 1fr;
+    padding: 48px 40px;
+    margin: 0 30px 80px;
+  }
+  .promo__right { align-items: flex-start; }
+}
+
+@media (max-width: 768px) {
+  .promo { margin: 0 24px 60px; padding: 40px 28px; gap: 36px; }
+  .promo__count-num { font-size: 2.4rem; }
+  .promo__count-sep { font-size: 2.4rem; }
+}
