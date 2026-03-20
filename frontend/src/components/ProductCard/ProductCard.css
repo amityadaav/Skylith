@@ -1,22 +1,67 @@
+/* ============================================================
+   Aurvexe ProductCard — Maison Luxury Theme
+   Palette: Obsidian · Champagne Gold · Raw Linen
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Tenor+Sans&family=Cormorant:ital,wght@0,300;0,400;1,300&display=swap');
+
+:root {
+  --font-display:    'Playfair Display', Georgia, serif;
+  --font-serif:      'Cormorant', Georgia, serif;
+  --font-sans:       'Tenor Sans', sans-serif;
+  --sky:             #08080a;
+  --sky-mid:         #0e0d0b;
+  --white:           #f4ede4;
+  --gold:            #b89a6a;
+  --gold-light:      #d4b882;
+  --mist:            #9c9488;
+  --lith:            #e8ddd2;
+  --text-dim:        #6a6460;
+  --danger:          #c47a5a;
+  --glass-border:        rgba(184, 154, 106, 0.13);
+  --glass-border-hover:  rgba(184, 154, 106, 0.32);
+  --transition-fast: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Card Shell ──────────────────────────────────────────── */
 .product-card {
   display: flex;
   flex-direction: column;
   gap: 0;
+  cursor: pointer;
 }
 
-/* ── Image ── */
+/* ── Image Area ──────────────────────────────────────────── */
 .product-card__image {
   position: relative;
   height: 320px;
-  background: var(--sky-mid);
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(184, 154, 106, 0.05) 0%, transparent 65%),
+    var(--sky-mid);
   border: 1px solid var(--glass-border);
   overflow: hidden;
-  margin-bottom: 16px;
-  transition: border-color var(--transition-fast);
+  margin-bottom: 18px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
 }
 
 .product-card:hover .product-card__image {
   border-color: var(--glass-border-hover);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(184, 154, 106, 0.08);
+}
+
+/* Grain texture on image bg */
+.product-card__image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='0.03'/%3E%3C/svg%3E");
+  z-index: 0;
+  pointer-events: none;
+  mix-blend-mode: overlay;
 }
 
 .product-card__img-bg {
@@ -26,79 +71,106 @@
   align-items: center;
   justify-content: center;
   transition: transform var(--transition-slow);
+  z-index: 1;
 }
 
 .product-card:hover .product-card__img-bg {
-  transform: scale(1.07);
+  transform: scale(1.06);
 }
 
 .product-card__icon {
   font-size: 5.5rem;
-  opacity: 0.13;
+  opacity: 0.1;
   user-select: none;
   transition: opacity var(--transition-fast);
+  filter: drop-shadow(0 0 40px rgba(184, 154, 106, 0.1));
 }
 
 .product-card:hover .product-card__icon {
-  opacity: 0.2;
+  opacity: 0.18;
 }
 
-/* Badge */
+/* ── Badge ───────────────────────────────────────────────── */
 .product-card__badge {
   position: absolute;
   top: 14px;
   left: 14px;
   padding: 5px 11px;
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  z-index: 2;
+  z-index: 3;
 }
 
-.badge--sale { background: var(--gold); color: var(--sky); }
-.badge--new  { background: var(--mist); color: var(--white); }
-.badge--hot  { background: var(--danger); color: var(--white); }
+.badge--sale {
+  background: var(--gold);
+  color: var(--sky);
+}
 
-/* Wishlist btn */
+.badge--new {
+  background: transparent;
+  color: var(--lith);
+  border: 1px solid rgba(184, 154, 106, 0.35);
+}
+
+.badge--hot {
+  background: var(--danger);
+  color: var(--white);
+}
+
+/* ── Wishlist Button ─────────────────────────────────────── */
 .product-card__wish {
   position: absolute;
   top: 14px;
   right: 14px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
+  width: 32px;
+  height: 32px;
   border: 1px solid var(--glass-border);
-  background: rgba(10,15,30,0.72);
-  backdrop-filter: blur(8px);
+  background: rgba(8, 8, 10, 0.75);
+  backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--text-dim);
-  z-index: 2;
-  transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
+  z-index: 3;
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    background var(--transition-fast),
+    transform 0.2s ease;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
 }
 
 .product-card__wish:hover {
-  border-color: var(--danger);
+  border-color: rgba(196, 122, 90, 0.5);
   color: var(--danger);
+  transform: scale(1.08);
 }
 
 .product-card__wish--active {
-  border-color: var(--danger) !important;
+  border-color: rgba(196, 122, 90, 0.6) !important;
   color: var(--danger) !important;
-  background: rgba(231, 76, 107, 0.12) !important;
+  background: rgba(196, 122, 90, 0.1) !important;
 }
 
-/* Overlay */
+/* ── Hover Overlay ───────────────────────────────────────── */
 .product-card__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(10,15,30,0.82) 0%, transparent 55%);
+  background: linear-gradient(
+    to top,
+    rgba(8, 8, 10, 0.88) 0%,
+    rgba(8, 8, 10, 0.2) 45%,
+    transparent 70%
+  );
   display: flex;
   align-items: flex-end;
-  padding: 18px;
+  padding: 16px;
   opacity: 0;
+  z-index: 2;
   transition: opacity var(--transition-fast);
 }
 
@@ -106,6 +178,7 @@
   opacity: 1;
 }
 
+/* Add to Cart button */
 .product-card__add-btn {
   width: 100%;
   padding: 13px;
@@ -113,37 +186,43 @@
   color: var(--sky);
   border: none;
   font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: background var(--transition-fast), transform var(--transition-fast);
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    transform 0.2s ease;
   clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
 }
 
 .product-card__add-btn:hover {
   background: var(--gold-light);
+  transform: translateY(-1px);
 }
 
 .product-card__add-btn--added {
-  background: #2ecc71;
-  color: white;
+  background: rgba(138, 170, 136, 0.85);
+  color: #f4ede4;
 }
 
-/* ── Info ── */
+/* ── Info Area ───────────────────────────────────────────── */
 .product-card__info {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
+  padding: 0 2px;
 }
 
 .product-card__brand {
-  font-size: 0.62rem;
-  letter-spacing: 0.18em;
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--gold);
 }
@@ -154,31 +233,42 @@
   font-weight: 400;
   color: var(--lith);
   line-height: 1.35;
+  transition: color var(--transition-fast);
+}
+
+.product-card:hover .product-card__name {
+  color: var(--white);
 }
 
 .product-card__rating {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   color: var(--gold);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
+  opacity: 0.8;
 }
 
 .product-card__rating-count {
   color: var(--text-dim);
   margin-left: 5px;
-  font-size: 0.68rem;
+  font-size: 0.65rem;
+  font-family: var(--font-sans);
 }
 
+/* ── Footer / Price ──────────────────────────────────────── */
 .product-card__footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 4px;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--glass-border);
 }
 
 .product-card__price {
   font-family: var(--font-display);
-  font-size: 1.35rem;
-  letter-spacing: 0.06em;
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
   color: var(--white);
   display: flex;
   align-items: baseline;
@@ -186,9 +276,10 @@
 }
 
 .product-card__price-old {
-  font-size: 0.82rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 300;
   color: var(--text-dim);
   text-decoration: line-through;
-  font-family: var(--font-sans);
-  font-weight: 300;
+  letter-spacing: 0.04em;
 }

@@ -1,9 +1,19 @@
+/* ============================================================
+   Aurvexe — App Shell
+   Maison Luxury Aesthetic
+   ============================================================ */
+
 .app {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background: var(--sky);
+  position: relative;
+  isolation: isolate;
 }
 
 main {
   flex: 1;
+  position: relative;
+  z-index: 1;
 }

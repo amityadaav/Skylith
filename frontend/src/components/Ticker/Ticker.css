@@ -1,16 +1,54 @@
+/* ============================================================
+   Aurvexe Ticker — Maison Luxury Theme
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Cormorant:ital,wght@1,300&display=swap');
+
+:root {
+  --font-sans:    'Tenor Sans', sans-serif;
+  --font-serif:   'Cormorant', Georgia, serif;
+  --sky:          #08080a;
+  --gold:         #b89a6a;
+  --gold-light:   #d4b882;
+}
+
+/* ── Ticker Wrapper ──────────────────────────────────────── */
 .ticker-wrap {
   overflow: hidden;
   background: var(--gold);
-  padding: 13px 0;
-  border-top: none;
+  padding: 11px 0;
   position: relative;
   z-index: 2;
 }
 
+/* Fade edges — left and right vignette */
+.ticker-wrap::before,
+.ticker-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 80px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ticker-wrap::before {
+  left: 0;
+  background: linear-gradient(to right, var(--gold), transparent);
+}
+
+.ticker-wrap::after {
+  right: 0;
+  background: linear-gradient(to left, var(--gold), transparent);
+}
+
+/* ── Ticker Track ────────────────────────────────────────── */
 .ticker {
   display: flex;
+  align-items: center;
   width: max-content;
-  animation: ticker 28s linear infinite;
+  animation: ticker 34s linear infinite;
 }
 
 .ticker:hover {
@@ -22,17 +60,25 @@
   to   { transform: translateX(-50%); }
 }
 
+/* ── Items ───────────────────────────────────────────────── */
 .ticker__item {
-  font-family: var(--font-display);
-  font-size: 0.82rem;
-  letter-spacing: 0.24em;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
   color: var(--sky);
-  padding: 0 36px;
+  padding: 0 40px;
   white-space: nowrap;
+  opacity: 0.88;
 }
 
+/* ── Separator dot ───────────────────────────────────────── */
 .ticker__dot {
-  color: rgba(10, 15, 30, 0.35);
-  font-size: 0.7rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.55rem;
+  color: rgba(8, 8, 10, 0.28);
   align-self: center;
+  line-height: 1;
+  flex-shrink: 0;
 }

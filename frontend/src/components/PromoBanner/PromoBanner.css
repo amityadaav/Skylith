@@ -1,16 +1,53 @@
+/* ============================================================
+   Aurvexe PromoBanner — Maison Luxury Theme
+   Palette: Obsidian · Champagne Gold · Raw Linen
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Tenor+Sans&family=Cormorant:ital,wght@1,300&display=swap');
+
+:root {
+  --font-display:    'Playfair Display', Georgia, serif;
+  --font-serif:      'Cormorant', Georgia, serif;
+  --font-sans:       'Tenor Sans', sans-serif;
+  --sky:             #08080a;
+  --white:           #f4ede4;
+  --gold:            #b89a6a;
+  --gold-light:      #d4b882;
+  --lith:            #e8ddd2;
+  --text-dim:        #6a6460;
+  --glass-border:    rgba(184, 154, 106, 0.14);
+  --transition-fast: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Reveal animation ────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.85s ease, transform 0.85s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Banner Shell ────────────────────────────────────────── */
 .promo {
-  margin: 0 60px 100px;
-  background: linear-gradient(
-    120deg,
-    rgba(200, 169, 110, 0.07) 0%,
-    rgba(107, 127, 163, 0.05) 100%
-  );
+  margin: 0 80px 110px;
+  background:
+    linear-gradient(
+      125deg,
+      rgba(184, 154, 106, 0.06) 0%,
+      rgba(60, 55, 48, 0.04) 60%,
+      rgba(184, 154, 106, 0.03) 100%
+    ),
+    #0e0d0b;
   border: 1px solid var(--glass-border);
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 60px;
-  padding: 64px 80px;
+  padding: 72px 88px;
   position: relative;
   overflow: hidden;
   clip-path: polygon(
@@ -23,126 +60,264 @@
   );
 }
 
-.promo__glow {
+/* Grain texture */
+.promo::before {
+  content: '';
   position: absolute;
-  top: -60%;
-  right: -8%;
-  width: 480px;
-  height: 480px;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse,
-    rgba(200, 169, 110, 0.08) 0%,
-    transparent 70%
-  );
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23g)' opacity='0.035'/%3E%3C/svg%3E");
   pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: overlay;
 }
 
-/* Left */
+/* Vertical gold divider between left and right */
+.promo::after {
+  content: '';
+  position: absolute;
+  top: 10%;
+  bottom: 10%;
+  right: 420px;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--glass-border), transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.promo > * { position: relative; z-index: 2; }
+
+/* ── Glow ────────────────────────────────────────────────── */
+.promo__glow {
+  position: absolute;
+  top: -55%;
+  right: -5%;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(184, 154, 106, 0.07) 0%, transparent 70%);
+  filter: blur(50px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Corner bracket marks ────────────────────────────────── */
+.promo__corner {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-color: rgba(184, 154, 106, 0.22);
+  border-style: solid;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.promo__corner--tl {
+  top: 20px;
+  left: 20px;
+  border-width: 1px 0 0 1px;
+}
+
+.promo__corner--br {
+  bottom: 20px;
+  right: 20px;
+  border-width: 0 1px 1px 0;
+}
+
+/* ── Left ────────────────────────────────────────────────── */
+.promo__left {
+  display: flex;
+  flex-direction: column;
+}
+
 .promo__eyebrow {
-  font-size: 0.68rem;
-  letter-spacing: 0.24em;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
   color: var(--gold);
-  margin-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+.promo__eyebrow-line {
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.45;
+  flex-shrink: 0;
 }
 
 .promo__title {
   font-family: var(--font-display);
   font-size: clamp(2.4rem, 4vw, 4rem);
+  font-weight: 400;
   color: var(--white);
-  letter-spacing: 0.06em;
-  line-height: 0.95;
+  letter-spacing: -0.01em;
+  line-height: 0.96;
 }
 
 .promo__title span {
   color: var(--gold);
+  font-style: italic;
 }
 
 .promo__desc {
-  font-size: 0.88rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 300;
   color: var(--text-dim);
-  margin-top: 18px;
-  max-width: 420px;
-  line-height: 1.78;
+  margin-top: 22px;
+  max-width: 400px;
+  line-height: 1.85;
 }
 
+/* CTA button */
 .promo__cta {
-  margin-top: 36px;
+  margin-top: 40px;
   display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 34px;
+  background: var(--gold);
+  color: var(--sky);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  transition: background var(--transition-fast), transform 0.2s ease, box-shadow 0.35s ease;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  width: fit-content;
 }
 
-/* Right — Countdown */
+.promo__cta:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(184, 154, 106, 0.22);
+}
+
+/* ── Right — Countdown ───────────────────────────────────── */
 .promo__right {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 20px;
+  padding-left: 60px;
 }
 
 .promo__countdown {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
 }
 
 .promo__count-block {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 72px;
+  min-width: 76px;
+  padding: 16px 10px 12px;
+  border: 1px solid var(--glass-border);
+  background: rgba(184, 154, 106, 0.02);
+  position: relative;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.promo__count-block:hover {
+  border-color: rgba(184, 154, 106, 0.3);
+  background: rgba(184, 154, 106, 0.04);
 }
 
 .promo__count-num {
   font-family: var(--font-display);
-  font-size: 3.4rem;
-  letter-spacing: 0.06em;
+  font-size: 3.2rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
   color: var(--white);
   line-height: 1;
   display: block;
-  transition: color 0.3s;
+  transition: color 0.4s ease;
 }
 
+/* Last block (seconds) — tinted gold */
 .promo__count-block:last-child .promo__count-num {
   color: var(--gold);
 }
 
 .promo__count-label {
-  font-size: 0.6rem;
-  letter-spacing: 0.2em;
+  font-family: var(--font-sans);
+  font-size: 0.55rem;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--text-dim);
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 .promo__count-sep {
   font-family: var(--font-display);
-  font-size: 3.4rem;
+  font-size: 3.2rem;
+  font-style: italic;
   color: var(--gold);
   line-height: 1;
-  margin-bottom: 16px;
-  opacity: 0.6;
+  margin-bottom: 20px;
+  opacity: 0.35;
+  padding: 0 2px;
 }
 
 .promo__sub-note {
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
   color: var(--text-dim);
   text-transform: uppercase;
 }
 
-/* Responsive */
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1200px) {
+  .promo {
+    margin: 0 48px 90px;
+    padding: 60px 64px;
+  }
+  .promo::after { right: 380px; }
+}
+
 @media (max-width: 1024px) {
   .promo {
     grid-template-columns: 1fr;
-    padding: 48px 40px;
-    margin: 0 30px 80px;
+    padding: 56px 48px;
+    margin: 0 32px 80px;
   }
-  .promo__right { align-items: flex-start; }
+  .promo::after { display: none; }
+  .promo__right {
+    align-items: flex-start;
+    padding-left: 0;
+  }
 }
 
 @media (max-width: 768px) {
-  .promo { margin: 0 24px 60px; padding: 40px 28px; gap: 36px; }
-  .promo__count-num { font-size: 2.4rem; }
-  .promo__count-sep { font-size: 2.4rem; }
+  .promo {
+    margin: 0 24px 60px;
+    padding: 44px 32px;
+    gap: 40px;
+  }
+  .promo__count-num  { font-size: 2.4rem; }
+  .promo__count-sep  { font-size: 2.4rem; }
+  .promo__count-block { min-width: 60px; padding: 12px 8px 10px; }
+  .promo__corner--tl { top: 12px; left: 12px; }
+  .promo__corner--br { bottom: 12px; right: 12px; }
+}
+
+@media (max-width: 480px) {
+  .promo { margin: 0 16px 48px; padding: 36px 24px; }
+  .promo__count-num  { font-size: 2rem; }
+  .promo__count-sep  { font-size: 2rem; }
+  .promo__count-block { min-width: 52px; }
+  .promo__countdown  { gap: 2px; }
 }

@@ -1,89 +1,212 @@
-.featured {
-  padding: 0 60px 100px;
+/* ============================================================
+   Aurvexe FeaturedProducts — Maison Luxury Theme
+   Palette: Obsidian · Champagne Gold · Raw Linen
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Tenor+Sans&family=Cormorant:ital,wght@0,300;1,300;1,400&display=swap');
+
+:root {
+  --font-display:    'Playfair Display', Georgia, serif;
+  --font-serif:      'Cormorant', Georgia, serif;
+  --font-sans:       'Tenor Sans', sans-serif;
+  --sky:             #08080a;
+  --white:           #f4ede4;
+  --gold:            #b89a6a;
+  --gold-light:      #d4b882;
+  --lith:            #e8ddd2;
+  --text-dim:        #6a6460;
+  --glass-border:    rgba(184, 154, 106, 0.14);
+  --transition-fast: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Header */
+/* ── Reveal ──────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s ease, transform 0.85s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Section ─────────────────────────────────────────────── */
+.featured {
+  padding: 0 80px 110px;
+  position: relative;
+}
+
+/* ── Section Label ───────────────────────────────────────── */
+.section-label {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+
+/* ── Section Title ───────────────────────────────────────── */
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--white);
+  margin: 0;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+/* ── Header Row ──────────────────────────────────────────── */
 .featured__header {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  margin-bottom: 36px;
+  margin-bottom: 40px;
   flex-wrap: wrap;
   gap: 20px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--glass-border);
 }
 
+/* View All link */
 .featured__view-all {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.74rem;
-  letter-spacing: 0.14em;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--gold);
   text-decoration: none;
-  border-bottom: 1px solid rgba(200, 169, 110, 0.3);
   padding-bottom: 3px;
-  transition: border-color var(--transition-fast), gap var(--transition-fast);
+  border-bottom: 1px solid rgba(184, 154, 106, 0.25);
+  transition:
+    border-color var(--transition-fast),
+    gap var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .featured__view-all:hover {
   border-color: var(--gold);
-  gap: 12px;
+  color: var(--gold-light);
+  gap: 14px;
 }
 
-/* Filters */
+/* ── Filter Tabs ─────────────────────────────────────────── */
 .featured__filters {
   display: flex;
-  gap: 10px;
-  margin-bottom: 40px;
+  gap: 8px;
+  margin-bottom: 44px;
   flex-wrap: wrap;
 }
 
 .featured__filter-btn {
-  padding: 9px 22px;
+  padding: 9px 24px;
   font-family: var(--font-sans);
-  font-size: 0.74rem;
+  font-size: 0.65rem;
   font-weight: 400;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--text-dim);
   background: transparent;
   border: 1px solid var(--glass-border);
-  transition: all var(--transition-fast);
+  cursor: pointer;
+  position: relative;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    transform 0.2s ease;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
 }
 
 .featured__filter-btn:hover {
   color: var(--lith);
-  border-color: rgba(200, 169, 110, 0.35);
+  border-color: rgba(184, 154, 106, 0.32);
+  transform: translateY(-1px);
 }
 
 .featured__filter-btn--active {
   background: var(--gold);
   color: var(--sky);
   border-color: var(--gold);
-  font-weight: 500;
 }
 
-/* Grid */
+.featured__filter-btn--active:hover {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  transform: translateY(-1px);
+}
+
+/* ── Products Grid ───────────────────────────────────────── */
 .featured__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 28px;
 }
 
-/* Responsive */
+/* ── Responsive ──────────────────────────────────────────── */
 @media (max-width: 1200px) {
-  .featured__grid { grid-template-columns: repeat(3, 1fr); }
+  .featured {
+    padding: 0 48px 90px;
+  }
+  .featured__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 @media (max-width: 900px) {
-  .featured__grid { grid-template-columns: repeat(2, 1fr); }
+  .featured__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 768px) {
-  .featured { padding: 0 24px 60px; }
+  .featured {
+    padding: 0 24px 60px;
+  }
+  .featured__header {
+    padding-bottom: 24px;
+    margin-bottom: 28px;
+  }
 }
 
 @media (max-width: 480px) {
-  .featured__grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .featured {
+    padding: 0 16px 48px;
+  }
+  .featured__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .featured__filters {
+    gap: 6px;
+    margin-bottom: 32px;
+  }
+  .featured__filter-btn {
+    padding: 8px 16px;
+    font-size: 0.6rem;
+    clip-path: none;
+  }
 }

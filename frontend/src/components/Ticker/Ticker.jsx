@@ -1,10 +1,10 @@
 import React from 'react'
 import { tickerItems } from '../../data/data'
 import './Ticker.css'
-
+ 
 const Ticker = () => {
   const doubled = [...tickerItems, ...tickerItems]
-
+ 
   return (
     <div className="ticker-wrap" aria-hidden="true">
       <div className="ticker">
@@ -18,5 +18,5 @@ const Ticker = () => {
     </div>
   )
 }
-
+ 
 export default Ticker

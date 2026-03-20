@@ -1,11 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react'
 import './Newsletter.css'
-
+ 
 const Newsletter = () => {
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState('idle') // idle | loading | success | error
   const sectionRef = useRef(null)
-
+ 
   useEffect(() => {
     const el = sectionRef.current
     if (!el) return
@@ -16,7 +16,7 @@ const Newsletter = () => {
     observer.observe(el)
     return () => observer.disconnect()
   }, [])
-
+ 
   const handleSubmit = (e) => {
     e.preventDefault()
     if (!email || !email.includes('@')) {
@@ -30,27 +30,29 @@ const Newsletter = () => {
       setEmail('')
     }, 1400)
   }
-
+ 
   return (
     <section className="newsletter reveal" ref={sectionRef}>
       <div className="newsletter__glow" />
-
+ 
       <div className="newsletter__content">
         <div className="section-label">Stay Ahead</div>
+ 
         <h2 className="section-title">
-          Join the <em>SkyLith</em><br />Inner Circle
+          Join the <em>Aurvexe</em><br />Inner Circle
         </h2>
+ 
         <p className="newsletter__desc">
           Get early access to new drops, exclusive member discounts, and style
           inspiration delivered straight to your inbox.
         </p>
-
+ 
         {status === 'success' ? (
           <div className="newsletter__success">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <polyline points="20 6 9 17 4 12" />
             </svg>
-            You're in! Welcome to the SkyLith Inner Circle.
+            You're in! Welcome to the Aurvexe Inner Circle.
           </div>
         ) : (
           <form className="newsletter__form" onSubmit={handleSubmit}>
@@ -80,21 +82,21 @@ const Newsletter = () => {
             )}
           </form>
         )}
-
+ 
         <p className="newsletter__privacy">
           No spam, ever. Unsubscribe anytime. Read our{' '}
           <a href="/privacy">Privacy Policy</a>.
         </p>
       </div>
-
+ 
       <div className="newsletter__deco">
         <div className="newsletter__deco-ring newsletter__deco-ring--1" />
         <div className="newsletter__deco-ring newsletter__deco-ring--2" />
         <div className="newsletter__deco-ring newsletter__deco-ring--3" />
-        <span className="newsletter__deco-text">SkyLith</span>
+        <span className="newsletter__deco-text">Aurvexe</span>
       </div>
     </section>
   )
 }
-
+ 
 export default Newsletter

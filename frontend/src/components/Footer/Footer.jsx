@@ -2,28 +2,29 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import './Footer.css'
 
-const shopLinks   = ['Men\'s Clothing', 'Women\'s Fashion', 'Footwear', 'Accessories', 'Kids Wear', 'New Arrivals']
-const helpLinks   = ['Track Order', 'Returns & Refunds', 'Size Guide', 'FAQs', 'Contact Us']
-const companyLinks = ['About SkyLith', 'Careers', 'Press', 'Sustainability', 'Privacy Policy']
+const shopLinks    = ["Men's Clothing", "Women's Fashion", "Footwear", "Accessories", "Kids Wear", "New Arrivals"]
+const helpLinks    = ['Track Order', 'Returns & Refunds', 'Size Guide', 'FAQs', 'Contact Us']
+const companyLinks = ['About Aurvexe', 'Careers', 'Press', 'Sustainability', 'Privacy Policy']
 
 const socials = [
-  { label: 'X',  icon: '𝕏', href: '#' },
-  { label: 'LinkedIn', icon: 'in', href: '#' },
-  { label: 'Instagram', icon: '▣', href: '#' },
-  { label: 'YouTube',  icon: '▶', href: '#' },
+  { label: 'X',         icon: '𝕏',  href: '#' },
+  { label: 'LinkedIn',  icon: 'in', href: '#' },
+  { label: 'Instagram', icon: '▣',  href: '#' },
+  { label: 'YouTube',   icon: '▶',  href: '#' },
 ]
 
 const Footer = () => {
   return (
     <footer className="footer">
       <div className="footer__top">
+
         {/* Brand */}
         <div className="footer__brand">
           <Link to="/" className="footer__logo">
-            Sky<span>Lith</span>
+            Aurv<span>exe</span>
           </Link>
           <p className="footer__tagline">
-            Fashion that speaks to the sky-bound soul. Curated style, premium
+            Fashion that speaks to the discerning soul. Curated style, premium
             quality, delivered with purpose.
           </p>
           <div className="footer__socials">
@@ -70,7 +71,7 @@ const Footer = () => {
       </div>
 
       <div className="footer__bottom">
-        <span>© {new Date().getFullYear()} SkyLith. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} Aurvexe. All rights reserved.</span>
         <div className="footer__payments">
           {['Visa', 'MC', 'UPI', 'GPay', 'PayTM'].map((p) => (
             <span key={p} className="footer__payment-badge">{p}</span>

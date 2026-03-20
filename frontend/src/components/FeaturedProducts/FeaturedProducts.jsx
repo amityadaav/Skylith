@@ -30,6 +30,7 @@ const FeaturedProducts = () => {
 
   return (
     <section className="featured section reveal" ref={sectionRef}>
+
       <div className="featured__header">
         <div>
           <div className="section-label">Hand-Picked</div>
@@ -64,6 +65,7 @@ const FeaturedProducts = () => {
           <ProductCard key={product.id} product={product} />
         ))}
       </div>
+
     </section>
   )
 }

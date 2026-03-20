@@ -1,10 +1,25 @@
+import {
+  Shirt,
+  ShoppingBag,
+  Footprints,
+  Package,
+  Baby,
+  Glasses,
+  Watch,
+  Rocket,
+  Star,
+  RotateCcw,
+  Lock,
+} from 'lucide-react'
+
+// ─── Categories ───────────────────────────────────────────
 export const categories = [
   {
     id: 1,
     name: "Men's Collection",
     tag: 'Fresh Arrivals',
     count: '2,400+ Items',
-    icon: '👔',
+    icon: Shirt,
     bgClass: 'bg-mens',
     slug: 'mens',
     featured: true,
@@ -14,7 +29,7 @@ export const categories = [
     name: "Women's Fashion",
     tag: 'Trending Now',
     count: '3,800+ Items',
-    icon: '👗',
+    icon: ShoppingBag,
     bgClass: 'bg-women',
     slug: 'women',
   },
@@ -23,7 +38,7 @@ export const categories = [
     name: 'Footwear',
     tag: 'Step Up',
     count: '1,200+ Items',
-    icon: '👟',
+    icon: Footprints,
     bgClass: 'bg-foot',
     slug: 'footwear',
   },
@@ -32,7 +47,7 @@ export const categories = [
     name: 'Accessories',
     tag: 'Complete The Look',
     count: '980+ Items',
-    icon: '👜',
+    icon: Package,
     bgClass: 'bg-acc',
     slug: 'accessories',
   },
@@ -41,20 +56,39 @@ export const categories = [
     name: 'Kids Wear',
     tag: 'Little Ones',
     count: '760+ Items',
-    icon: '🧒',
+    icon: Baby,
     bgClass: 'bg-kids',
     slug: 'kids',
   },
+  {
+    id: 6,
+    name: 'Sunglasses',
+    tag: 'Shade Your Style',
+    count: '500+ Items',
+    icon: Glasses,
+    bgClass: 'bg-glasses',
+    slug: 'sunglasses',
+  },
+  {
+    id: 7,
+    name: 'Watches',
+    tag: 'Timeless Style',
+    count: '600+ Items',
+    icon: Watch,
+    bgClass: 'bg-watch',
+    slug: 'watches',
+  },
 ]
 
+// ─── Products ─────────────────────────────────────────────
 export const products = [
   {
     id: 1,
     name: 'Obsidian Wool Overcoat',
-    brand: 'SkyLith Men',
+    brand: 'Aurvexe Men',
     price: 4299,
     originalPrice: 6500,
-    icon: '🧥',
+    icon: Shirt,
     badge: 'Sale',
     badgeType: 'sale',
     category: 'mens',
@@ -64,10 +98,10 @@ export const products = [
   {
     id: 2,
     name: 'Aurora Silk Midi Dress',
-    brand: 'SkyLith Women',
+    brand: 'Aurvexe Women',
     price: 3799,
     originalPrice: null,
-    icon: '👘',
+    icon: ShoppingBag,
     badge: 'New',
     badgeType: 'new',
     category: 'women',
@@ -77,10 +111,10 @@ export const products = [
   {
     id: 3,
     name: 'Zenith Leather Derby',
-    brand: 'SkyLith Footwear',
+    brand: 'Aurvexe Footwear',
     price: 5499,
     originalPrice: null,
-    icon: '👞',
+    icon: Footprints,
     badge: null,
     badgeType: null,
     category: 'footwear',
@@ -90,10 +124,10 @@ export const products = [
   {
     id: 4,
     name: 'Meridian Crossbody Bag',
-    brand: 'SkyLith Acc.',
+    brand: 'Aurvexe Acc.',
     price: 2199,
     originalPrice: 3000,
-    icon: '👜',
+    icon: Package,
     badge: 'Hot',
     badgeType: 'hot',
     category: 'accessories',
@@ -103,10 +137,10 @@ export const products = [
   {
     id: 5,
     name: 'Celestial Linen Shirt',
-    brand: 'SkyLith Men',
+    brand: 'Aurvexe Men',
     price: 1899,
     originalPrice: 2500,
-    icon: '👕',
+    icon: Shirt,
     badge: 'Sale',
     badgeType: 'sale',
     category: 'mens',
@@ -116,10 +150,10 @@ export const products = [
   {
     id: 6,
     name: 'Nebula Pleated Skirt',
-    brand: 'SkyLith Women',
+    brand: 'Aurvexe Women',
     price: 2499,
     originalPrice: null,
-    icon: '🩱',
+    icon: ShoppingBag,
     badge: 'New',
     badgeType: 'new',
     category: 'women',
@@ -129,10 +163,10 @@ export const products = [
   {
     id: 7,
     name: 'Eclipse Sneaker Hi',
-    brand: 'SkyLith Footwear',
+    brand: 'Aurvexe Footwear',
     price: 3299,
     originalPrice: null,
-    icon: '👟',
+    icon: Footprints,
     badge: null,
     badgeType: null,
     category: 'footwear',
@@ -142,10 +176,10 @@ export const products = [
   {
     id: 8,
     name: 'Solstice Silk Scarf',
-    brand: 'SkyLith Acc.',
+    brand: 'Aurvexe Acc.',
     price: 899,
     originalPrice: 1400,
-    icon: '🧣',
+    icon: Package,
     badge: 'Sale',
     badgeType: 'sale',
     category: 'accessories',
@@ -154,44 +188,47 @@ export const products = [
   },
 ]
 
+// ─── Nav Links ────────────────────────────────────────────
 export const navLinks = [
-  { label: 'Men', href: '/mens' },
-  { label: 'Women', href: '/women' },
-  { label: 'Footwear', href: '/footwear' },
-  { label: 'Accessories', href: '/accessories' },
+  { label: 'Men',          href: '/mens' },
+  { label: 'Women',        href: '/women' },
+  { label: 'Footwear',     href: '/footwear' },
+  { label: 'Accessories',  href: '/accessories' },
   { label: 'New Arrivals', href: '/new' },
-  { label: 'Sale', href: '/sale' },
+  { label: 'Sale',         href: '/sale' },
 ]
 
+// ─── Brand Values ─────────────────────────────────────────
 export const values = [
   {
-    icon: '🚀',
+    icon: Rocket,
     title: 'Fast Delivery',
-    desc: 'Pan-India shipping within 3–5 business days. Same-day delivery available in select cities.',
+    desc: 'Pan-India shipping within 3-5 business days. Same-day delivery available in select cities.',
   },
   {
-    icon: '✦',
+    icon: Star,
     title: 'Premium Quality',
     desc: 'Every product is quality-checked before it reaches you. No compromises, ever.',
   },
   {
-    icon: '↩',
+    icon: RotateCcw,
     title: 'Easy Returns',
-    desc: '30-day hassle-free returns. Not happy? We\'ll make it right, no questions asked.',
+    desc: "30-day hassle-free returns. Not happy? We'll make it right, no questions asked.",
   },
   {
-    icon: '🔒',
+    icon: Lock,
     title: 'Secure Payments',
-    desc: 'UPI, cards, net banking — all encrypted and secured. Your data is always safe.',
+    desc: 'UPI, cards, net banking - all encrypted and secured. Your data is always safe.',
   },
 ]
 
+// ─── Ticker Items ─────────────────────────────────────────
 export const tickerItems = [
   "Men's Collection",
-  'Women\'s Fashion',
+  "Women's Fashion",
   'Premium Footwear',
   'Kids Wear',
   'Accessories',
-  'Free Shipping Over ₹999',
+  'Free Shipping Over Rs.999',
   'New Arrivals Weekly',
 ]

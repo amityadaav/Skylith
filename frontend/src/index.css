@@ -1,30 +1,52 @@
-/* ─── Global Reset & Variables ─── */
+/* ============================================================
+   Aurvexe — Global CSS
+   Maison Luxury Aesthetic
+   Obsidian · Champagne Gold · Raw Linen · Parchment
+   Fonts: Playfair Display · Cormorant · Tenor Sans
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=Tenor+Sans&display=swap');
+
+/* ─── Global Variables ─── */
 :root {
-  --sky: #0a0f1e;
-  --sky-mid: #111827;
-  --sky-light: #1a2540;
-  --lith: #e8dfd0;
-  --lith-warm: #f5ede0;
-  --gold: #c8a96e;
-  --gold-light: #e0c48a;
-  --gold-dark: #a88848;
-  --mist: #6b7fa3;
-  --text-dim: #8899bb;
-  --white: #ffffff;
-  --glass: rgba(255, 255, 255, 0.04);
-  --glass-border: rgba(200, 169, 110, 0.18);
-  --glass-border-hover: rgba(200, 169, 110, 0.42);
-  --danger: #e74c6b;
+  /* ── Core Palette ── */
+  --sky:              #08080a;
+  --sky-mid:          #0e0d0b;
+  --sky-light:        #161410;
 
-  --font-display: 'Bebas Neue', sans-serif;
-  --font-serif: 'Cormorant Garamond', serif;
-  --font-sans: 'DM Sans', sans-serif;
+  --lith:             #e8ddd2;
+  --lith-warm:        #f4ede4;
 
-  --transition-fast: 0.2s ease;
-  --transition-med: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --gold:             #b89a6a;
+  --gold-light:       #d4b882;
+  --gold-dark:        #8a7248;
+
+  --mist:             #9c9488;
+  --text-dim:         #6a6460;
+
+  --white:            #f4ede4;
+
+  /* ── Glass / Surface ── */
+  --glass:                  rgba(244, 237, 228, 0.03);
+  --glass-border:           rgba(184, 154, 106, 0.14);
+  --glass-border-hover:     rgba(184, 154, 106, 0.36);
+
+  /* ── State ── */
+  --danger:           #c47a5a;
+  --success:          #8aaa88;
+
+  /* ── Typography ── */
+  --font-display:     'Playfair Display', 'Didot', Georgia, serif;
+  --font-serif:       'Cormorant', Georgia, serif;
+  --font-sans:        'Tenor Sans', 'Gill Sans', sans-serif;
+
+  /* ── Motion ── */
+  --transition-fast:  0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-med:   0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow:  0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* ─── Reset ─── */
 *, *::before, *::after {
   margin: 0;
   padding: 0;
@@ -42,19 +64,18 @@ body {
   font-family: var(--font-sans);
   font-weight: 300;
   overflow-x: hidden;
-  cursor: none;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a {
   text-decoration: none;
   color: inherit;
-  cursor: none;
 }
 
 button {
-  cursor: none;
   font-family: var(--font-sans);
+  cursor: pointer;
 }
 
 input, textarea {
@@ -71,15 +92,45 @@ ul {
 }
 
 /* ─── Scrollbar ─── */
-::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: var(--sky); }
-::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 2px; }
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--sky);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--gold-dark), var(--gold));
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
 
-/* ─── Utility ─── */
+/* ─── Selection ─── */
+::selection {
+  background: rgba(184, 154, 106, 0.2);
+  color: var(--lith-warm);
+}
+
+/* ─── Noise / Grain Overlay ─── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.045'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9997;
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+}
+
+/* ─── Reveal Animation ─── */
 .reveal {
   opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(32px);
+  transition:
+    opacity  0.9s ease,
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal.visible {
@@ -87,36 +138,113 @@ ul {
   transform: translateY(0);
 }
 
+/* ─── Section Label ─── */
 .section-label {
-  font-size: 0.68rem;
-  letter-spacing: 0.24em;
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
   color: var(--gold);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+
+/* ─── Section Title ─── */
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(2.8rem, 5vw, 5rem);
-  line-height: 0.95;
+  font-size: clamp(2.4rem, 4.5vw, 4.2rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
   color: var(--white);
-  letter-spacing: 0.04em;
 }
 
 .section-title em {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 300;
-  color: var(--mist);
+  color: var(--gold);
 }
 
-/* ─── Noise Overlay ─── */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 9997;
-  opacity: 0.35;
+/* ─── Global Button Base ─── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--gold);
+  color: var(--sky);
+  padding: 15px 34px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition:
+    background var(--transition-fast),
+    transform   0.2s ease,
+    box-shadow  var(--transition-med);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(184, 154, 106, 0.22);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: var(--lith);
+  padding: 15px 32px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast),
+    color        var(--transition-fast),
+    transform    0.2s ease;
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+
+/* ─── Hairline Divider ─── */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--glass-border), transparent);
+  border: none;
+  margin: 0;
+}
+
+/* ─── Focus Ring ─── */
+:focus-visible {
+  outline: 1px solid rgba(184, 154, 106, 0.5);
+  outline-offset: 3px;
 }

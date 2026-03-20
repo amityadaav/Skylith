@@ -1,6 +1,17 @@
+/* ============================================================
+   Aurvexe Cursor — Maison Luxury Theme
+   Champagne gold dot + hairline ring
+   ============================================================ */
+
+:root {
+  --gold:       #b89a6a;
+  --gold-light: #d4b882;
+}
+
+/* ── Dot ─────────────────────────────────────────────────── */
 .cursor {
-  width: 10px;
-  height: 10px;
+  width: 6px;
+  height: 6px;
   background: var(--gold);
   border-radius: 50%;
   position: fixed;
@@ -8,33 +19,44 @@
   left: 0;
   pointer-events: none;
   z-index: 9999;
-  transition: transform 0.05s linear, width 0.3s ease, height 0.3s ease, background 0.3s;
+  transition:
+    width    0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    height   0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.3s ease,
+    opacity  0.3s ease;
   mix-blend-mode: screen;
 }
 
+/* ── Ring ────────────────────────────────────────────────── */
 .cursor-ring {
-  width: 38px;
-  height: 38px;
-  border: 1px solid rgba(200, 169, 110, 0.55);
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(184, 154, 106, 0.35);
   border-radius: 50%;
   position: fixed;
   top: 0;
   left: 0;
   pointer-events: none;
   z-index: 9998;
-  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s;
+  transition:
+    width        0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    height       0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    margin       0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* ── Hover States ────────────────────────────────────────── */
 .cursor--hover {
-  width: 14px;
-  height: 14px;
+  width: 10px;
+  height: 10px;
   background: var(--gold-light);
+  opacity: 0.9;
 }
 
 .ring--hover {
-  width: 50px;
-  height: 50px;
-  border-color: rgba(200, 169, 110, 0.9);
+  width: 44px;
+  height: 44px;
+  border-color: rgba(184, 154, 106, 0.65);
   margin-left: -6px;
   margin-top: -6px;
 }

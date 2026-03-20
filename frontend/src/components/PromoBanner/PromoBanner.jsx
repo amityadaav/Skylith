@@ -39,18 +39,23 @@ const PromoBanner = () => {
   }, [])
 
   const units = [
-    { label: 'Days',  value: pad(days) },
+    { label: 'Days',  value: pad(days)  },
     { label: 'Hours', value: pad(hours) },
-    { label: 'Mins',  value: pad(mins) },
-    { label: 'Secs',  value: pad(secs) },
+    { label: 'Mins',  value: pad(mins)  },
+    { label: 'Secs',  value: pad(secs)  },
   ]
 
   return (
     <div className="promo reveal" ref={sectionRef}>
       <div className="promo__glow" />
+      <div className="promo__corner promo__corner--tl" />
+      <div className="promo__corner promo__corner--br" />
 
       <div className="promo__left">
-        <div className="promo__eyebrow">✦ Limited Time Offer</div>
+        <div className="promo__eyebrow">
+          <span className="promo__eyebrow-line" />
+          Limited Time Offer
+        </div>
         <h2 className="promo__title">
           Season End<br />
           <span>Sale — Up To 60%</span>
@@ -81,7 +86,7 @@ const PromoBanner = () => {
             </React.Fragment>
           ))}
         </div>
-        <div className="promo__sub-note">Offer ends soon — don't wait!</div>
+        <div className="promo__sub-note">Offer ends soon — don't wait</div>
       </div>
     </div>
   )
